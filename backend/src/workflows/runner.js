@@ -1,7 +1,7 @@
 import { triggerWorkflow } from './order-batch.js';
 
 export function startWorkflowRunner() {
-  console.log('🔄 Starting workflow runner (checks every 10 seconds)');
+  console.log('Starting workflow runner (checks every 10 seconds)');
   
   const checkInterval = setInterval(async () => {
     try {
@@ -13,12 +13,12 @@ export function startWorkflowRunner() {
 
   process.on('SIGINT', () => {
     clearInterval(checkInterval);
-    console.log('🛑 Workflow runner stopped');
+    console.log('Workflow runner stopped');
   });
 
   process.on('SIGTERM', () => {
     clearInterval(checkInterval);
-    console.log('🛑 Workflow runner stopped');
+    console.log('Workflow runner stopped');
   });
 }
 
