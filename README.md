@@ -1,10 +1,10 @@
-# Eco-Route 🚚
+# Route-Wise 🚚
 
 **Smart delivery route optimization system for small shops**
 
 A backend system that intelligently batches delivery orders and optimizes routes for fuel efficiency using workflow orchestration.
 
-## 🎯 What It Does
+##  What It Does
 
 - Collects delivery orders from multiple sources
 - Waits until 10 orders arrive (configurable threshold)
@@ -13,7 +13,7 @@ A backend system that intelligently batches delivery orders and optimizes routes
 - Tracks delivery progress in real-time
 - **No Redis needed** - Database handles all state
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Get Database (Neon PostgreSQL - FREE)
 
@@ -57,7 +57,7 @@ npm run dev
 
 Open **http://localhost:3000**
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 RouteWise/
@@ -73,11 +73,10 @@ RouteWise/
     └── .env.local    # API URL
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend**: Node.js, Express, PostgreSQL
 - **Frontend**: Next.js 14, React
 - **Database**: Neon (PostgreSQL)
 - **Deployment**: Railway (backend), Vercel (frontend)
 
-## 📖 See NEXT_STEPS.md for detailed setup instructions
