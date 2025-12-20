@@ -82,9 +82,10 @@ RouteWise/
 - **Deployment**: Railway (backend), Vercel (frontend)
 
 
-To complete your README.md, add these sections to explain the logic of how the system functions and how to monitor it.
+**MOTIA:-** Used Motia to move business logic out of the request-response cycle and into a durable workflow. This allowed to build a system that 'waits' for the most efficient moment to act, making  delivery routes more sustainable by design.
 
-**How it Works**
+**How it solved problem**
+
 Batching Engine: The system monitors the orders table for records with a pending status.
 
 Threshold Trigger: Once the pendingCount reaches 10, the workflow orchestrator initiates the optimization process.
@@ -109,6 +110,7 @@ Workflow: [API_URL]/status — Check system-wide statistics and driver IDs.
 
 
 **Vercel link** : https://route-wise-omega.vercel.app
-**Railway Backenk Link**:  routewise-production-30e7.up.railway.app
+
+**Railway Backenk Link**:  https://routewise-production-30e7.up.railway.app
 
 
