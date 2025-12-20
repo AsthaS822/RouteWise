@@ -50,6 +50,7 @@ Create `frontend/.env.local`:
 ```
 NEXT_PUBLIC_API_URL=http://localhost:3001/api
 ```
+Here I used Railway deployed backend URL   "NEXT_PUBLIC_API_URL=routewise-production-30e7.up.railway.app "
 
 ```bash
 npm run dev
@@ -107,5 +108,7 @@ Orders: [API_URL]/orders — View the lifecycle status of every order.
 Workflow: [API_URL]/status — Check system-wide statistics and driver IDs.
 
 
+**Vercel link** : https://route-wise-omega.vercel.app
+**Railway Backenk Link**:  routewise-production-30e7.up.railway.app
 
 
