@@ -55,7 +55,7 @@ export default function Home() {
       </nav>
 
       <div className="card">
-        <h1 style={{ marginBottom: '1rem', color: '#333' }}>🚚 Eco-Route</h1>
+        <h1 style={{ marginBottom: '1rem', color: '#333' }}>🚚 RouteWise</h1>
         <p style={{ marginBottom: '2rem', color: '#666' }}>
           Place a delivery order. The system will batch orders and optimize routes for fuel efficiency.
         </p>
