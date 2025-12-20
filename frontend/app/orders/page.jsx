@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-import { API_URL } from '../config'; 
+import { API_URL } from '../../src/config';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
