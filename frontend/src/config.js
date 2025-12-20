@@ -1,0 +1,1 @@
+export const API_URL = 'https://routewise-production-30e7.up.railway.app/api';
