@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { API_URL } from '../../src/config.js';
+const API_URL = 'https://routewise-production-30e7.up.railway.app/api'; 
 
 
 export default function Home() {
