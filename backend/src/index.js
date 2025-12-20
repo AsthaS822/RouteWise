@@ -10,31 +10,54 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+
+const allowedOrigins = [
+  'http://localhost:3000', // Local Next.js/React
+  'http://localhost:5173', // Local Vite
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    
+    if (!origin) return callback(null, true);
+    
+    const isLocal = allowedOrigins.includes(origin);
+    const isVercel = origin.endsWith('.vercel.app');
+
+    if (isLocal || isVercel) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true
+}));
+
+
 app.use(express.json());
 
 const db = new Database(process.env.DATABASE_URL);
 
 db.init()
   .then(() => {
-    console.log('✅ Database initialized');
+    console.log('Database initialized');
     
     app.use('/api', createRoutes(db));
     
+    app.get('/', (req, res) => {
+      res.json({ message: 'Eco-Route Backend is running. Access API at /api' });
+    });
+
     app.get('/health', (req, res) => {
       res.json({ status: 'ok', timestamp: new Date().toISOString() });
     });
     
-    app.listen(PORT, () => {
-      console.log(`🚀 Backend server running on http://localhost:${PORT}`);
-      console.log(`📊 Health check: http://localhost:${PORT}/health`);
-      console.log(`📦 API: http://localhost:${PORT}/api`);
-      
+    app.listen(PORT, '0.0.0.0', () => { 
+      console.log(`Backend server running on port ${PORT}`);
       startWorkflowRunner();
     });
   })
   .catch((error) => {
-    console.error('❌ Failed to initialize database:', error);
+    console.error('Failed to initialize database:', error);
     process.exit(1);
   });
-

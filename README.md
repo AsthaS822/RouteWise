@@ -15,12 +15,12 @@ A backend system that intelligently batches delivery orders and optimizes routes
 
 ## 🚀 Quick Start
 
-### 1. Get Database (Supabase - FREE)
+### 1. Get Database (Neon PostgreSQL - FREE)
 
-1. Go to https://supabase.com → Sign up
-2. Create new project → Save password
-3. Settings → Database → Copy connection string
-4. Replace `[YOUR-PASSWORD]` with your password
+1. Go to https://neon.tech → Sign up
+2. Click "Create a project"
+3. Name: `eco-route`, choose region
+4. Copy the connection string from dashboard (it's ready to use!)
 
 ### 2. Backend Setup
 
@@ -31,7 +31,7 @@ npm install
 
 Create `backend/.env`:
 ```
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@db.xxxxx.supabase.co:5432/postgres
+DATABASE_URL=postgresql://username:password@ep-xxxxx.us-east-2.aws.neon.tech/neondb?sslmode=require
 PORT=3001
 ```
 
@@ -77,7 +77,7 @@ RouteWise/
 
 - **Backend**: Node.js, Express, PostgreSQL
 - **Frontend**: Next.js 14, React
-- **Database**: Supabase (PostgreSQL)
+- **Database**: Neon (PostgreSQL)
 - **Deployment**: Railway (backend), Vercel (frontend)
 
 ## 📖 See NEXT_STEPS.md for detailed setup instructions
