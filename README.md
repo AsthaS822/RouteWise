@@ -95,6 +95,7 @@ Driver Assignment: The system queries for the first available driver with a free
 Route Optimization: The backend sequences the 10 addresses to minimize travel distance before assigning the batch to the driver.
 
 **System Monitoring**
+
 **1. Live Status Tracking**
 Check the /status page on the frontend to see:
 
@@ -111,6 +112,6 @@ Workflow: [API_URL]/status — Check system-wide statistics and driver IDs.
 
 **Vercel link** : https://route-wise-omega.vercel.app
 
-**Railway Backenk Link**:  https://routewise-production-30e7.up.railway.app
+**Railway Backend Link**:  https://routewise-production-30e7.up.railway.app
 
 
