@@ -80,3 +80,32 @@ RouteWise/
 - **Database**: Neon (PostgreSQL)
 - **Deployment**: Railway (backend), Vercel (frontend)
 
+
+To complete your README.md, add these sections to explain the logic of how the system functions and how to monitor it.
+
+**How it Works**
+Batching Engine: The system monitors the orders table for records with a pending status.
+
+Threshold Trigger: Once the pendingCount reaches 10, the workflow orchestrator initiates the optimization process.
+
+Driver Assignment: The system queries for the first available driver with a free status and updates them to busy.
+
+Route Optimization: The backend sequences the 10 addresses to minimize travel distance before assigning the batch to the driver.
+
+**System Monitoring**
+**1. Live Status Tracking**
+Check the /status page on the frontend to see:
+
+Batch Progress: A real-time count of orders toward the next threshold.
+
+System State: Current mode (waiting for orders or processing a batch).
+
+Driver Fleet: Live status of all drivers in the system.
+
+**2. API Verification**
+Orders: [API_URL]/orders — View the lifecycle status of every order.
+Workflow: [API_URL]/status — Check system-wide statistics and driver IDs.
+
+
+
+
