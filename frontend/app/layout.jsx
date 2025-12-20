@@ -1,7 +1,7 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Eco-Route - Smart Delivery System',
+  title: 'RouteWise - Smart Delivery System',
   description: 'Intelligent delivery route optimization for small shops',
 }
 
