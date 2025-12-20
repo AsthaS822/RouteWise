@@ -4,13 +4,14 @@ export class Database {
   constructor(connectionString) {
     this.pool = new Pool({
       connectionString,
-      ssl: { rejectUnauthorized: false },
+      ssl: process.env.NODE_ENV === 'production'
+        ? { rejectUnauthorized: false }
+        : false,
     });
   }
 
   async init() {
-    console.log('Initializing database schema...');
-    // 1️⃣ Create drivers table FIRST
+    // Created drivers table 
     await this.pool.query(`
       CREATE TABLE IF NOT EXISTS drivers (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -20,7 +21,7 @@ export class Database {
       );
     `);
 
-    // 2️⃣ Create orders table AFTER drivers
+    // Created orders table 
     await this.pool.query(`
       CREATE TABLE IF NOT EXISTS orders (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -32,13 +33,13 @@ export class Database {
       );
     `);
 
-    // 3️⃣ Create indexes
+    // Created index
     await this.pool.query(`
       CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
       CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders(created_at);
     `);
 
-    // 4️⃣ Seed drivers if empty
+    
     const driverCount = await this.pool.query('SELECT COUNT(*) FROM drivers');
     if (parseInt(driverCount.rows[0].count) === 0) {
       await this.pool.query(`
@@ -142,4 +143,3 @@ export class Database {
     return result.rows;
   }
 }
-
